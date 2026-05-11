@@ -14,6 +14,7 @@ RUN apk add --no-cache \
     py3-pip
 
 COPY create_tag.py /create_tag.py
+COPY find_previous_cycle_tag.py /find_previous_cycle_tag.py
 COPY entrypoint.sh /entrypoint.sh
 
 
