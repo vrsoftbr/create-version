@@ -25,7 +25,14 @@ NEW_TAG=$(bash -c "$SCRIPT")
 echo "NEW TAG $NEW_TAG"
 
 #Getting tags and commit messages from repo
-LAST_TAG="$(git describe --tags --abbrev=0 || echo "-1")"
+#Prefer the previous tag in the same cycle (vMAJOR.MINOR) as NEW_TAG.
+#Falls back to the last reachable tag when no prior tag in the cycle exists.
+PREVIOUS_CYCLE_TAG="$(git tag --list 'v*' | python3 /find_previous_cycle_tag.py "$NEW_TAG" || true)"
+if [ -n "$PREVIOUS_CYCLE_TAG" ]; then
+    LAST_TAG="$PREVIOUS_CYCLE_TAG"
+else
+    LAST_TAG="$(git describe --tags --abbrev=0 || echo "-1")"
+fi
 echo "Last generated tag -> $LAST_TAG"
 
 COMMIT_COUNT=0

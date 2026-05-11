@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## v2.1.16
+
+- ARQ-189: changelog by cycle (vMAJOR.MINOR)
+
+Pick the previous tag in the same release cycle as NEW_TAG (vX.Y.*)
+instead of the last reachable tag from `git describe --tags --abbrev=0`.
+This keeps hotfix branches isolated and avoids changelog gaps when tags
+from a newer cycle are reachable in HEAD's ancestry.
+
+Falls back to the previous behavior when no prior tag in the cycle
+exists (first release of a cycle).
+
+- find_previous_cycle_tag.py: parser+selector for vMAJOR.MINOR.RELEASE-BUILD[bBETA]
+- entrypoint.sh: use the selector with fallback
+- Dockerfile: COPY the new helper into the image
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+
+
 ## v2.1.15
 
 - added FORCE option to create version ignoring commit count in action.yml inputs
